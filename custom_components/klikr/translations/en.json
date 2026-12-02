@@ -1,0 +1,38 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "KlikR KL-001",
+        "description": "Connect to a KlikR KL-001 by Bluetooth address (MAC on Linux). Leave the PIN empty if the device was never provisioned with the vendor app.",
+        "data": {
+          "address": "Bluetooth address",
+          "name": "Name",
+          "pin": "PIN (optional)"
+        }
+      },
+      "pin": {
+        "title": "KlikR KL-001",
+        "description": "A KlickR device was discovered. Leave the PIN empty if the device was never provisioned with the vendor app.",
+        "data": {
+          "pin": "PIN (optional)"
+        }
+      }
+    },
+    "error": {
+      "invalid_address": "Not a valid Bluetooth address."
+    },
+    "abort": {
+      "already_configured": "This KlikR is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "devices": "Bundled code sets to expose as buttons",
+          "pin": "PIN (leave empty if none)"
+        }
+      }
+    }
+  }
+}

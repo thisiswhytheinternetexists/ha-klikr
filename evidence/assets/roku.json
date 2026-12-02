@@ -1,0 +1,82 @@
+{
+    "learnList": [
+        {
+            "key_code": 10,
+            "key_name": "key_menu",
+            "study_cmd": ">irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF00FF P19,1308,340,87,18  \r\n;>irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF00FF P19,1308,340,87,18 \r\n",
+            "study_icon": "remote_menu"
+        },
+        {
+            "key_code": 49,
+            "key_name": "key_left",
+            "study_cmd": ">irda M38929 B20,23,1,20,64,1 P340,174 L0EAC26699 P20,1476,339,174 L0EAC2E619 P20 \r\n;>irda M38929 B20,23,1,20,64,1 P340,174 L0EAC26699 P20,1476,339,174 L0EAC2E619 P20 \r\n",
+            "study_icon": "roku_left"
+        },
+        {
+            "key_code": 50,
+            "key_name": "replay",
+            "study_cmd": ">irda M38554 B20,21,1,20,63,1 P342,173 L0EAC27887 P20,1525,341,173 L0EAC27887 P20,1524,341,173 L0EAC27887 P20,1524,341,173 L0EAC27887 P19 \r\n;>irda M38554 B20,21,1,20,63,1 P342,173 L0EAC27887 P20,1524,341,173 L0EAC27887 P20,1524,341,173 L0EAC27887 P20,1525,341,173 L0EAC27887 P19 \r\n",
+            "study_icon": "remote_restart"
+        },
+        {
+            "key_code": 39,
+            "key_name": "key_star",
+            "study_cmd": ">irda M38554 R1 B19,22,1,19,64,1 P339,171 L0EAC2619E P19,1482 \r\n;>irda M38554 R1 B19,22,1,19,64,1 P339,171 L0EAC2619E P19,1482 \r\n",
+            "study_icon": "remote_star"
+        },
+        {
+            "key_code": 36,
+            "key_name": "key_rewind",
+            "study_cmd": ">irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF06F9 P19,1308,340,87,18 \r\n;>irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF06F9 P19,1308,340,87,18 \r\n",
+            "study_icon": "remote_rewind"
+        },
+        {
+            "key_code": 8,
+            "key_name": "key_play",
+            "study_cmd": ">irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF07F8 P19,1308,340,87,18 \r\n;>irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF07F8 P19,1309,340,87,18 \r\n",
+            "study_icon": "play"
+        },
+        {
+            "key_code": 51,
+            "key_name": "key_pause",
+            "study_cmd": ">irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF07F8 P19,1308,340,87,18 \r\n;>irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF07F8 P19,1308,340,87,18 \r\n",
+            "study_icon": "pause"
+        },
+        {
+            "key_code": 37,
+            "key_name": "key_ff",
+            "study_cmd": ">irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF08F7 P19,1309,340,87,18 \r\n;>irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF08F7 P19,1308,340,87,18 \r\n",
+            "study_icon": "remote_forward"
+        },
+        {
+            "key_code": 13,
+            "key_name": "key_up",
+            "study_cmd": ">irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF01FE P19,1308,340,87,18 \r\n;>irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF01FE P19,1309,340,87,18 \r\n",
+            "study_icon": "remote_up"
+        },
+        {
+            "key_code": 14,
+            "key_name": "key_down",
+            "study_cmd": ">irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF05FA P19,1308,340,86,19 \r\n;>irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF05FA P19,1309,340,87,18 \r\n",
+            "study_icon": "remote_down"
+        },
+        {
+            "key_code": 15,
+            "key_name": "key_left",
+            "study_cmd": ">irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF02FD P19,1309,340,87,18 \r\n;>irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF02FD P19,1309,340,87,18 \r\n",
+            "study_icon": "remote_left"
+        },
+        {
+            "key_code": 16,
+            "key_name": "key_right",
+            "study_cmd": ">irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF04FB P19,1308,340,87,18 \r\n;>irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF04FB P19,1309,340,87,18 \r\n",
+            "study_icon": "remote_right"
+        },
+        {
+            "key_code": 17,
+            "key_name": "key_ok",
+            "study_cmd": ">irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF03FC P19,1309,340,87,18 \r\n;>irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF03FC P19,1309,340,87,18 \r\n",
+            "study_icon": "remote_ok"
+        }
+    ]
+}

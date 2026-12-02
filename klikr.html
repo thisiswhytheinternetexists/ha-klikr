@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KlikR KL-001 remote</title>
+<!--
+  Zero-dependency web remote for the KlikR KL-001 BLE->IR bridge.
+  Protocol per ../docs/protocol.md (verified on hardware):
+    service 0000ffe0, characteristic 0000ffe1 (write + notify, no bonding)
+    ASCII lines CRLF, 20-byte Write Requests, ~20 ms apart
+    handshake: >bat (first reply often battery=0, retry) [-> >pin on "fail pin"] -> >ver
+    learn:     >sr  ->  ">irda <waveform>" reply, "err" on timeout
+    send:      >irda <waveform>  ->  "0: ok [irda]" (receipt ack only!)
+  Works from file:// (secure context); needs a Chromium browser
+  (Chrome/Edge/Opera). Firefox/Safari have no Web Bluetooth.
+-->
+<style>
+  :root { --bg:#f4f5f7; --card:#fff; --ink:#1c1e21; --mut:#6b7280; --acc:#2563eb;
+          --ok:#059669; --err:#dc2626; --line:#e5e7eb; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#111315; --card:#1b1e22; --ink:#e6e8ea; --mut:#9aa1ab;
+            --acc:#7aa2f7; --ok:#34d399; --err:#f87171; --line:#2b2f36; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.45 system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); }
+  main { max-width:720px; margin:0 auto; padding:20px 16px 60px; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  .sub { color:var(--mut); font-size:13px; margin:0 0 16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin-bottom:14px; }
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  button { font:inherit; border:1px solid var(--line); background:var(--card); color:var(--ink);
+           border-radius:9px; padding:8px 14px; cursor:pointer; }
+  button:hover { border-color:var(--acc); }
+  button.primary { background:var(--acc); border-color:var(--acc); color:#fff; }
+  button.cmd { font-weight:600; min-height:48px; }
+  button.cmd.busy { opacity:.5; }
+  button.cmd.ok { border-color:var(--ok); box-shadow:0 0 0 1px var(--ok); }
+  .entry { display:flex; gap:6px; align-items:stretch; }
+  .entry .cmd { flex:1; }
+  .entry .del { padding:0 10px; color:var(--mut); background:transparent; border-color:transparent; }
+  .entry .del:hover { color:var(--err); border-color:var(--line); }
+  input[type=text] { font:inherit; padding:8px 10px; border:1px solid var(--line);
+                     border-radius:9px; background:var(--bg); color:var(--ink); }
+  #dot { display:inline-block; width:10px; height:10px; border-radius:50%;
+         background:#9ca3af; margin-right:7px; vertical-align:baseline; }
+  #dot.on { background:var(--ok); }
+  #dot.learn { background:#d97706; animation:pulse .8s infinite alternate; }
+  @keyframes pulse { to { opacity:.3; } }
+  .pill { font-size:13px; color:var(--mut); }
+  #banner { display:none; border-radius:12px; padding:12px 16px; margin-bottom:14px; font-size:14px; }
+  #banner.err { display:block; background:rgba(220,38,38,.1); border:1px solid var(--err); }
+  #banner.info { display:block; background:rgba(37,99,235,.08); border:1px solid var(--acc); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; }
+  .empty { color:var(--mut); font-size:13px; }
+  #pinrow { display:none; margin-top:10px; }
+  details summary { cursor:pointer; color:var(--mut); font-size:13px; }
+  #log { font:11.5px/1.5 ui-monospace,Menlo,monospace; max-height:230px; overflow:auto; margin-top:8px; }
+  #log div { white-space:pre-wrap; word-break:break-all; }
+  .tx { color:var(--acc); } .rx { color:var(--mut); }
+  .err { color:var(--err); } .sys { color:var(--ok); }
+</style>
+</head>
+<body>
+<main>
+  <h1>KlikR KL-001
+    <span class="pill"><span id="dot"></span><span id="status">disconnected</span></span>
+  </h1>
+  <p class="sub">BLE → IR bridge · learn &amp; replay remotes · <span id="devinfo">not connected</span></p>
+  <div id="banner"></div>
+
+  <div class="card">
+    <div class="row">
+      <button id="connect" class="primary">Connect</button>
+      <label class="pill"><input type="checkbox" id="alldev"> show all devices</label>
+      <span class="pill" id="hwinfo"></span>
+    </div>
+    <div class="row" id="pinrow">
+      <span class="pill">Device PIN:</span>
+      <input type="text" id="pin" placeholder="code" size="10" inputmode="numeric">
+      <button id="pinsend">Authorize</button>
+      <label class="pill"><input type="checkbox" id="pinremember" checked> remember</label>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <input type="text" id="lname" placeholder="Name for new button (e.g. TV power)" style="flex:1">
+      <button id="learn">Learn</button>
+    </div>
+    <div class="pill" style="margin-top:8px">
+      Connect, then point the original remote at the KlikR and press a button
+      while learning. The device answers with the captured waveform.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="grid" id="cmds"></div>
+    <div class="empty" id="empty">No buttons yet — learn one above.</div>
+  </div>
+
+  <details>
+    <summary>Protocol log</summary>
+    <div id="log"></div>
+  </details>
+
+  <p class="sub" style="margin-top:14px">
+    “ok [irda]” from the device is a receipt ack, not proof the IR actually
+    emitted — verify against the target device.
+  </p>
+</main>
+
+<script>
+'use strict';
+
+/* ---------- protocol constants (docs/protocol.md) ---------- */
+const SERVICE_UUID = '0000ffe0-0000-1000-8000-00805f9b34fb';
+const CHAR_UUID    = '0000ffe1-0000-1000-8000-00805f9b34fb';
+const CHUNK = 20;            /* MTU 23 -> 20-byte payloads, as the Android app */
+const CHUNK_GAP_MS = 20;     /* ~20 ms write pacing */
+const LEARN_TIMEOUT_MS = 30000;
+const LS_CMDS = 'klikr.commands.v1';
+const LS_PIN  = 'klikr.pin.v1';
+/* M<carrier> [R<n>] B<timings> P<mark,space> L<hex> [P L]... [P] */
+const FRAME_RE = /^M\d+(?:\s+R\d+)?(?:\s+B\d+(?:,\d+)*)(?:\s+P\d+(?:,\d+)*)(?:\s+L[0-9A-Fa-f]+)(?:\s+P\d+(?:,\d+)*\s+L[0-9A-Fa-f]+)*(?:\s+P\d+(?:,\d+)*)?$/i;
+const BATTERY_RE = /battery=(\d+)\s*mv/i;
+
+/* ---------- pure helpers (mirror of custom_components/klikr/protocol.py) ---------- */
+class LineParser {
+  constructor() { this.buf = ''; }
+  feed(bytes) {                       /* Uint8Array -> complete CRLF lines */
+    this.buf += new TextDecoder().decode(bytes);
+    const lines = [];
+    let i;
+    while ((i = this.buf.indexOf('\r\n')) !== -1) {
+      const line = this.buf.slice(0, i).trim();
+      this.buf = this.buf.slice(i + 2);
+      if (line) lines.push(line);
+    }
+    return lines;
+  }
+}
+function normalizeFrame(raw) {
+  let f = String(raw).trim();
+  if (f.toLowerCase().startsWith('>irda')) f = f.slice(5).trim();
+  return f;
+}
+function validateFrame(frame) { return FRAME_RE.test(normalizeFrame(frame)); }
+function frameToChunks(text) {         /* append CRLF, split into 20-byte writes */
+  const data = new TextEncoder().encode(text + '\r\n');
+  const out = [];
+  for (let i = 0; i < data.length; i += CHUNK) out.push(data.slice(i, i + CHUNK));
+  return out;
+}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function withTimeout(p, ms, msg) {
+  let t;
+  return Promise.race([p, new Promise((_, rej) => { t = setTimeout(() => rej(new Error(msg)), ms); })])
+                 .finally(() => clearTimeout(t));
+}
+
+/* ---------- DOM ---------- */
+const $ = id => document.getElementById(id);
+const els = {
+  dot: $('dot'), status: $('status'), devinfo: $('devinfo'), banner: $('banner'),
+  connect: $('connect'), alldev: $('alldev'), hwinfo: $('hwinfo'),
+  pinrow: $('pinrow'), pin: $('pin'), pinsend: $('pinsend'), pinremember: $('pinremember'),
+  lname: $('lname'), learn: $('learn'), cmds: $('cmds'), empty: $('empty'), log: $('log'),
+};
+window.__jsErrors = [];
+window.addEventListener('error', e => { __jsErrors.push(e.message); log('JS error: ' + e.message, 'err'); });
+
+/* ---------- state ---------- */
+let device = null, char = null;
+let cmds = [];
+let collectors = [];   /* {lines:[]} while a command awaits replies */
+let learnCtx = null;   /* {resolve, reject} while ">sr" is pending */
+let pinWait = null;    /* {resolve} while waiting for PIN entry */
+let chain = Promise.resolve(), inflight = 0;
+
+/* ---------- small UI helpers ---------- */
+function log(text, cls) {
+  const line = document.createElement('div');
+  line.className = cls || '';
+  line.textContent = new Date().toTimeString().slice(0, 8) + ' ' + (cls === 'tx' ? '>> ' : cls === 'rx' ? '<< ' : '') + text;
+  els.log.appendChild(line);
+  while (els.log.childNodes.length > 400) els.log.removeChild(els.log.firstChild);
+  els.log.scrollTop = els.log.scrollHeight;
+}
+const brief = s => (s.length > 72 ? s.slice(0, 72) + '…' : s);
+function status(msg, err) { els.status.textContent = msg; els.status.style.color = err ? 'var(--err)' : ''; }
+function setDot(mode) { els.dot.className = mode; }
+function banner(msg, err) { els.banner.textContent = msg; els.banner.className = err ? 'err' : 'info'; }
+
+/* ---------- storage ---------- */
+function loadCmds() { try { cmds = JSON.parse(localStorage.getItem(LS_CMDS) || '[]'); } catch { cmds = []; } }
+function saveCmds() {
+  try { localStorage.setItem(LS_CMDS, JSON.stringify(cmds)); }
+  catch (e) { log('cannot save (localStorage blocked?): ' + e.message, 'err'); }
+}
+
+/* ---------- protocol engine ---------- */
+function onLine(line) {
+  log(brief(line), 'rx');
+  for (const c of collectors) c.lines.push(line);
+  if (learnCtx) {
+    if (/^err/i.test(line)) { const w = learnCtx; learnCtx = null; w.reject(new Error('device reported learn failure (err)')); }
+    else if (line.toLowerCase().startsWith('>irda') && validateFrame(line)) {
+      const w = learnCtx; learnCtx = null; w.resolve(normalizeFrame(line));
+    }
+  }
+}
+async function writeChunk(u8) {
+  if (!char) throw new Error('not connected');
+  /* the device only answers acknowledged writes (Write Requests) */
+  if (typeof char.writeValueWithResponse === 'function') await char.writeValueWithResponse(u8);
+  else await char.writeValue(u8);
+}
+async function exchange(cmd, waitMs = 1000, pred = null) {
+  log(brief(cmd), 'tx');
+  const c = { lines: [] };
+  collectors.push(c);
+  try {
+    const parts = frameToChunks(cmd);
+    for (let i = 0; i < parts.length; i++) {
+      await writeChunk(parts[i]);
+      if (i + 1 < parts.length) await sleep(CHUNK_GAP_MS);
+    }
+  } catch (e) { collectors.splice(collectors.indexOf(c), 1); throw e; }
+  const t0 = performance.now();
+  while (performance.now() - t0 < waitMs) {
+    if (pred && c.lines.some(pred)) break;
+    await sleep(30);
+  }
+  collectors.splice(collectors.indexOf(c), 1);
+  return c.lines;
+}
+async function handshake() {
+  /* >bat (first reply often battery=0 -> retry) [-> >pin on "fail pin"] -> >ver */
+  let battery = null, version = null;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const lines = await exchange('>bat', 1200);
+    if (lines.some(l => /fail/i.test(l) && /pin/i.test(l))) {
+      let pin;
+      try { pin = await getPin(); } catch { throw new Error('PIN entry cancelled'); }
+      const ok = await exchange('>pin ' + pin, 1200);
+      if (!ok.some(l => /ok/i.test(l))) {
+        try { localStorage.removeItem(LS_PIN); } catch {}
+        throw new Error('PIN rejected by device');
+      }
+      continue;
+    }
+    for (const l of lines) { const m = l.match(BATTERY_RE); if (m) battery = m[1]; }
+    if (battery && battery !== '0') break;
+  }
+  for (const l of await exchange('>ver', 1200)) if (/v\./.test(l)) version = l.trim();
+  return { battery, version };
+}
+function getPin() {
+  const stored = localStorage.getItem(LS_PIN);
+  if (stored) return Promise.resolve(stored);
+  els.pinrow.style.display = 'flex';
+  status('device requires a PIN');
+  return new Promise(resolve => { pinWait = { resolve }; });
+}
+els.pinsend.onclick = () => {
+  const v = els.pin.value.trim();
+  if (!v || !pinWait) return;
+  if (els.pinremember.checked) { try { localStorage.setItem(LS_PIN, v); } catch {} }
+  els.pinrow.style.display = 'none';
+  const w = pinWait; pinWait = null; w.resolve(v);
+};
+
+/* ---------- GATT ---------- */
+function adoptDevice(dev) {
+  device = dev;
+  device.addEventListener('gattserverdisconnected', onDisconnected);
+  els.devinfo.textContent = device.name || device.id;
+}
+async function connectGATT() {
+  status('connecting…'); setDot('');
+  const server = await device.gatt.connect();
+  const svc = await server.getPrimaryService(SERVICE_UUID);
+  char = await svc.getCharacteristic(CHAR_UUID);
+  const parser = new LineParser();
+  char.addEventListener('characteristicvaluechanged', e => {
+    const v = e.target.value;
+    for (const line of parser.feed(new Uint8Array(v.buffer, v.byteOffset, v.byteLength))) onLine(line);
+  });
+  await char.startNotifications();          /* CCCD 2902, as the app does */
+  setDot('on'); status('connected');
+  els.connect.textContent = 'Disconnect';
+  try {
+    const { battery, version } = await handshake();
+    if (battery) log('battery ' + battery + ' mV' + (battery === '0' ? ' (unreadable first read)' : ''), 'sys');
+    if (version) log('firmware ' + version, 'sys');
+    status('connected' + (battery && battery !== '0' ? ' · ' + battery + ' mV' : '') + (version ? ' · ' + version : ''));
+  } catch (e) {
+    status('connected, handshake failed: ' + (e.message || e), true);
+    log('handshake: ' + (e.message || e), 'err');
+  }
+}
+function onDisconnected() {
+  char = null; collectors = []; pinWait = null;
+  setDot(''); status('disconnected');
+  els.connect.textContent = 'Connect';
+  log('gatt disconnected', 'sys');
+}
+async function connectClick() {
+  if (device && device.gatt && device.gatt.connected) { device.gatt.disconnect(); return; }
+  if (device) {
+    try { await connectGATT(); }
+    catch (e) { status('connect failed: ' + (e.message || e), true); log('connect: ' + (e.message || e), 'err'); }
+    return;
+  }
+  let dev;
+  try {
+    /* KlickR advertises only its name (no service UUIDs) -> filter by name,
+       keep FFE0 accessible via optionalServices */
+    const options = els.alldev.checked
+      ? { acceptAllDevices: true, optionalServices: [SERVICE_UUID] }
+      : { filters: [{ namePrefix: 'Klick' }], optionalServices: [SERVICE_UUID] };
+    dev = await navigator.bluetooth.requestDevice(options);
+  } catch (e) {
+    if (/cancel/i.test(e.message || '')) status('chooser cancelled');
+    else { status('requestDevice: ' + (e.message || e), true); log('requestDevice: ' + (e.message || e), 'err'); }
+    return;
+  }
+  adoptDevice(dev);
+  try { await connectGATT(); }
+  catch (e) { status('connect failed: ' + (e.message || e), true); log('connect: ' + (e.message || e), 'err'); }
+}
+els.connect.onclick = connectClick;
+
+/* ---------- learn ---------- */
+els.learn.onclick = async () => {
+  if (!char) { status('connect first', true); return; }
+  if (learnCtx) return;
+  const name = els.lname.value.trim() || 'button ' + (cmds.length + 1);
+  learnCtx = {};
+  const capture = new Promise((resolve, reject) => { learnCtx.resolve = resolve; learnCtx.reject = reject; });
+  setDot('learn');
+  status('learning — point the remote at the KlikR and press a button');
+  try {
+    await exchange('>sr', 250);
+    const frame = await withTimeout(capture, LEARN_TIMEOUT_MS, 'learn timed out after 30 s');
+    cmds.push({ id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()), name, frame });
+    saveCmds(); render();
+    els.lname.value = '';
+    status('learned "' + name + '"');
+  } catch (e) {
+    status('learn failed: ' + (e.message || e), true);
+    log('learn: ' + (e.message || e), 'err');
+  } finally {
+    learnCtx = null;
+    setDot(char ? 'on' : '');
+  }
+};
+
+/* ---------- send ---------- */
+function enqueue(fn) {
+  if (inflight >= 6) { log('send queue full — pressing too fast', 'err'); return false; }
+  inflight++;
+  chain = chain.then(fn)
+    .catch(e => { log('send: ' + (e.message || e), 'err'); status(e.message || String(e), true); })
+    .finally(() => { inflight--; });
+  return true;
+}
+async function doSend(frame) {
+  frame = normalizeFrame(frame);
+  if (!validateFrame(frame)) throw new Error('malformed frame: ' + frame.slice(0, 60));
+  const lines = await exchange('>irda ' + frame, 900, l => /ok\s*\[irda\]/i.test(l));
+  if (!lines.some(l => /ok\s*\[irda\]/i.test(l))) log('no receipt ack from device', 'err');
+}
+
+/* ---------- saved buttons ---------- */
+function render() {
+  els.cmds.textContent = '';
+  els.empty.style.display = cmds.length ? 'none' : '';
+  for (const c of cmds) {
+    const wrap = document.createElement('div'); wrap.className = 'entry';
+    const b = document.createElement('button'); b.className = 'cmd';
+    b.textContent = c.name; b.title = c.frame;
+    b.onclick = () => {
+      b.classList.add('busy');
+      const accepted = enqueue(async () => {
+        try { await doSend(c.frame); b.classList.add('ok'); setTimeout(() => b.classList.remove('ok'), 350); }
+        finally { b.classList.remove('busy'); }
+      });
+      if (!accepted) b.classList.remove('busy');
+    };
+    const del = document.createElement('button'); del.className = 'del';
+    del.textContent = '✕'; del.title = 'delete';
+    del.onclick = () => { cmds = cmds.filter(x => x.id !== c.id); saveCmds(); render(); };
+    wrap.append(b, del);
+    els.cmds.appendChild(wrap);
+  }
+}
+
+/* ---------- boot ---------- */
+async function autoreconnect() {
+  if (!navigator.bluetooth || typeof navigator.bluetooth.getDevices !== 'function') return;
+  let devs;
+  try { devs = await navigator.bluetooth.getDevices(); } catch { return; }
+  const k = devs.find(d => /klick/i.test(d.name || ''));
+  if (!k) return;
+  log('previously granted device: ' + (k.name || k.id), 'sys');
+  adoptDevice(k);
+  try { await connectGATT(); }
+  catch (e) { log('auto-reconnect failed (device asleep?): ' + (e.message || e), 'sys'); status('disconnected'); }
+}
+(async function init() {
+  loadCmds(); render();
+  if (!('bluetooth' in navigator)) {
+    banner('This browser has no Web Bluetooth support. Use Chrome, Edge or Opera — Firefox and Safari do not implement Web Bluetooth.', true);
+    return;
+  }
+  if (!window.isSecureContext) {
+    banner('Page is not a secure context, so Web Bluetooth is blocked. file:// and https:// are both fine.', true);
+    return;
+  }
+  let avail = null;
+  try { avail = await navigator.bluetooth.getAvailability(); } catch {}
+  els.hwinfo.textContent = avail === null ? 'adapter: unknown' : (avail ? 'adapter: available' : 'adapter: not available');
+  if (avail === false) banner('No Bluetooth adapter visible to this browser — switch Bluetooth on and reload.', true);
+  log('diag — secure context: ' + window.isSecureContext + ', api: present, adapter: ' + avail, 'sys');
+  autoreconnect();
+})();
+
+/* debug handle (also used by automated tests) */
+window.klikrDebug = { LineParser, normalizeFrame, validateFrame, frameToChunks, CHUNK, FRAME_RE, get state() { return { device: !!device, char: !!char, cmds }; } };
+</script>
+</body>
+</html>

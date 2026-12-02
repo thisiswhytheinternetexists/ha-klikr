@@ -1,0 +1,52 @@
+{
+    "learnList": [
+        {
+            "key_code": 10,
+            "key_name": "key_menu",
+            "study_cmd": ">irda M38554 B18,23,1,18,66,1 P347,174 L0EE870274 P19,1561,345,87,19,3706,345,88,18 \r\n;>irda M38554 B18,22,1,18,66,1 P347,174 L0EE870274 P19,1562,345,87,19,3707,345,87,19 \r\n",
+            "study_icon": "remote_menu"
+        },
+        {
+            "key_code": 8,
+            "key_name": "key_play",
+            "study_cmd": ">irda M38554 B19,22,1,19,65,1 P347,173 L0EE875E74 P19,1394,345,174 L0EE870474 P19,1560,345,88,18 \r\n;>irda M38647 B19,23,1,19,65,1 P346,173 L0EE875E74 P19,1398,345,173 L0EE870474 P19 \r\n",
+            "study_icon": "play"
+        },
+        {
+            "key_code": 51,
+            "key_name": "key_pause",
+            "study_cmd": ">irda M38554 B19,22,1,19,65,1 P347,173 L0EE875E74 P19,1394,345,173 L0EE870474 P19 \r\n;>irda M38554 B19,22,1,19,66,1 P346,173 L0EE875E74 P18,1395,345,174 L0EE870474 P19 \r\n",
+            "study_icon": "pause"
+        },
+        {
+            "key_code": 13,
+            "key_name": "key_up",
+            "study_cmd": ">irda M38554 B18,22,1,18,65,1 P347,174 L0EE870B74 P19,1475,345,87,19,3704,347,87,19 \r\n;>irda M38554 B19,22,1,19,66,1 P347,173 L0EE870B74 P19,1473,345,87,19 \r\n",
+            "study_icon": "remote_up"
+        },
+        {
+            "key_code": 14,
+            "key_name": "key_down",
+            "study_cmd": ">irda M38647 B19,22,1,19,66,1 P347,174 L0EE870D74 P19,1478,345,88,17 \r\n;>irda M38554 B18,22,1,18,65,1 P346,174 L0EE870D74 P19,1474,345,87,19 \r\n",
+            "study_icon": "remote_down"
+        },
+        {
+            "key_code": 15,
+            "key_name": "key_left",
+            "study_cmd": ">irda M38554 B19,22,1,19,65,1 P347,173 L0EE870874 P19,1560,345,87,18 \r\n;>irda M38554 B19,22,1,19,66,1 P347,173 L0EE870874 P19,1562,345,88,17 \r\n",
+            "study_icon": "remote_left"
+        },
+        {
+            "key_code": 16,
+            "key_name": "key_right",
+            "study_cmd": ">irda M38554 B19,22,1,19,66,1 P347,173 L0EE870774 P19,1474,345,87,18 \r\n;>irda M38554 B18,22,1,18,66,1 P346,174 L0EE870774 P19,1474,345,87,19 \r\n",
+            "study_icon": "remote_right"
+        },
+        {
+            "key_code": 17,
+            "key_name": "key_ok",
+            "study_cmd": ">irda M38647 B18,24,1,18,66,1 P347,174 L0EE875D74 P18,1398,345,175 L0EE870474 P18 \r\n;>irda M38554 B18,23,1,18,66,1 P346,174 L0EE875D74 P18,1395,345,173 L0EE870474 P18 \r\n",
+            "study_icon": "remote_ok"
+        }
+    ]
+}

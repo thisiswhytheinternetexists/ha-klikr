@@ -1,0 +1,809 @@
+{
+ "format": ">irda ASCII frames as written to GATT 0000ffe1",
+ "devices": [
+  {
+   "device": "tv_pane1",
+   "apk": "KlikRnext_0.985_APKPure",
+   "source": "klikr.mp4:t_temp_tv",
+   "key_count": 30,
+   "commands": [
+    {
+     "key_code": 1,
+     "key_name": "power",
+     "commands": [
+      ">irda M38186 B21,22,1,21,64,1 P170,171 L0070702FD P21,1786,170,171 L0070702FD P21,1787,170,171 L0070702FD P21,1788,170,171 L0070702FD P21\r\n"
+     ]
+    },
+    {
+     "key_code": 2,
+     "key_name": "input",
+     "commands": [
+      ">irda M38186 B21,22,1,21,64,1 P170,171 L0070701FE P21,1788,170,171 L0070701FE P21,1788,170,171 L0070701FE P21\r\n"
+     ]
+    },
+    {
+     "key_code": 3,
+     "key_name": "channel up",
+     "commands": [
+      ">irda M38186 B21,22,1,21,64,1 P170,171 L0070712ED P21,1788,170,171 L0070712ED P21,1788,170,171 L0070712ED P21\r\n"
+     ]
+    },
+    {
+     "key_code": 4,
+     "key_name": "channel down",
+     "commands": [
+      ">irda M38186 B21,21,1,21,64,1 P170,171 L0070710EF P21,1787,170,171 L0070710EF P21,1787,170,171 L0070710EF P21\r\n"
+     ]
+    },
+    {
+     "key_code": 5,
+     "key_name": "volume down",
+     "commands": [
+      ">irda M38186 B21,22,1,21,64,1 P170,171 L007070BF4 P21,1786,170,171 L007070BF4 P21\r\n"
+     ]
+    },
+    {
+     "key_code": 6,
+     "key_name": "volume up",
+     "commands": [
+      ">irda M38186 B21,21,1,21,64,1 P170,172 L0070707F8 P21,1787,170,172 L0070707F8 P21\r\n"
+     ]
+    },
+    {
+     "key_code": 7,
+     "key_name": "red",
+     "commands": [
+      ">irda M38186 B21,22,1,21,64,1 P170,171 L007076C93 P21,1786,170,172 L007076C93 P21,1786,170,171 L007076C93 P21\r\n"
+     ]
+    },
+    {
+     "key_code": 8,
+     "key_name": "green",
+     "commands": [
+      ">irda M38186 B21,22,1,21,64,1 P170,171 L0070714EB P20,1786,170,171 L0070714EB P21\r\n"
+     ]
+    },
+    {
+     "key_code": 9,
+     "key_name": "yellow",
+     "commands": [
+      ">irda M38186 B21,21,1,21,64,1 P170,171 L0070715EA P21,1787,170,171 L0070715EA P21\r\n"
+     ]
+    },
+    {
+     "key_code": 10,
+     "key_name": "blue",
+     "commands": [
+      ">irda M38186 B21,22,1,21,64,1 P170,171 L0070716E9 P21,1788,170,171 L0070716E9 P21,1788,170,171 L0070716E9 P21\r\n"
+     ]
+    },
+    {
+     "key_code": 11,
+     "key_name": "menu",
+     "commands": [
+      ">irda M38186 B21,22,1,21,64,1 P170,171 L007071AE5 P21,1787,170,171 L007071AE5 P21,1787,170,171 L007071AE5 P21\r\n"
+     ]
+    },
+    {
+     "key_code": 12,
+     "key_name": "return",
+     "commands": [
+      ">irda M38186 B21,22,1,21,64,1 P170,171 L0070758A7 P21,1786,170,171 L0070758A7 P21,1786,170,171 L0070758A7 P21\r\n"
+     ]
+    },
+    {
+     "key_code": 13,
+     "key_name": "mute",
+     "commands": [
+      ">irda M38186 B21,22,1,21,64,1 P170,171 L007070FF0 P21,1787,170,171 L007070FF0 P21,1787,170,171 L007070FF0 P21\r\n"
+     ]
+    },
+    {
+     "key_code": 15,
+     "key_name": "up",
+     "commands": [
+      ">irda M38186 B21,21,1,21,64,1 P170,171 L00707609F P21,1786,170,171 L00707609F P21\r\n"
+     ]
+    },
+    {
+     "key_code": 16,
+     "key_name": "down",
+     "commands": [
+      ">irda M38186 B21,22,1,21,64,1 P170,171 L00707619E P21,1787,170,171 L00707619E P21,1788,170,171 L00707619E P21\r\n"
+     ]
+    },
+    {
+     "key_code": 17,
+     "key_name": "left",
+     "commands": [
+      ">irda M38186 B20,22,1,20,65,1 P170,171 L00707659A P21,1786,170,171 L00707659A P21,1786,170,171 L00707659A P20\r\n"
+     ]
+    },
+    {
+     "key_code": 18,
+     "key_name": "right",
+     "commands": [
+      ">irda M38186 B20,21,1,20,65,1 P170,171 L00707629D P21,1788,170,171 L00707629D P20,1788,170,171 L00707629D P20\r\n"
+     ]
+    },
+    {
+     "key_code": 19,
+     "key_name": "ok",
+     "commands": [
+      ">irda M38186 B21,22,1,21,64,1 P170,171 L007076897 P21,1786,170,171 L007076897 P21,1786,170,171 L007076897 P21\r\n"
+     ]
+    },
+    {
+     "key_code": 26,
+     "key_name": "one",
+     "commands": [
+      ">irda M38095 B21,21,1,21,64,1 P170,170 L0070704FB P21,1782,170,171 L0070704FB P21\r\n"
+     ]
+    },
+    {
+     "key_code": 27,
+     "key_name": "two",
+     "commands": [
+      ">irda M38186 B21,22,1,21,64,1 P170,171 L0070705FA P21,1787,170,171 L0070705FA P21,1787,170,171 L0070705FA P21\r\n"
+     ]
+    },
+    {
+     "key_code": 28,
+     "key_name": "three",
+     "commands": [
+      ">irda M38186 B21,21,1,21,64,1 P170,171 L0070706F9 P21,1788,170,171 L0070706F9 P20,1788,170,171 L0070706F9 P21\r\n"
+     ]
+    },
+    {
+     "key_code": 29,
+     "key_name": "four",
+     "commands": [
+      ">irda M38186 B21,21,1,21,64,1 P170,171 L0070708F7 P21,1786,170,171 L0070708F7 P21\r\n"
+     ]
+    },
+    {
+     "key_code": 30,
+     "key_name": "five",
+     "commands": [
+      ">irda M38186 B21,21,1,21,64,1 P170,171 L0070709F6 P21,1787,170,171 L0070709F6 P20,1786,170,171 L0070709F6 P21\r\n"
+     ]
+    },
+    {
+     "key_code": 31,
+     "key_name": "six",
+     "commands": [
+      ">irda M38186 B21,22,1,21,64,1 P170,171 L007070AF5 P21,1786,170,171 L007070AF5 P21,1787,170,171 L007070AF5 P21\r\n"
+     ]
+    },
+    {
+     "key_code": 32,
+     "key_name": "seven",
+     "commands": [
+      ">irda M38186 B21,22,1,21,64,1 P170,171 L007070CF3 P21,1787,170,171 L007070CF3 P21\r\n"
+     ]
+    },
+    {
+     "key_code": 33,
+     "key_name": "eight",
+     "commands": [
+      ">irda M38186 B20,21,1,20,65,1 P170,171 L007070DF2 P21,1787,170,171 L007070DF2 P20\r\n"
+     ]
+    },
+    {
+     "key_code": 34,
+     "key_name": "nine",
+     "commands": [
+      ">irda M38186 B21,22,1,21,64,1 P170,171 L007070EF1 P21,1788,170,171 L007070EF1 P21,1788,170,171 L007070EF1 P21\r\n"
+     ]
+    },
+    {
+     "key_code": 35,
+     "key_name": "zero",
+     "commands": [
+      ">irda M38186 B21,22,1,21,64,1 P170,171 L0070711EE P21,1786,170,171 L0070711EE P21,1786,170,171 L0070711EE P21\r\n"
+     ]
+    },
+    {
+     "key_code": 36,
+     "key_name": "*",
+     "commands": [
+      ">irda M38186 B21,21,1,21,64,1 P170,172 L0070723DC P21,1786,170,172 L0070723DC P21\r\n"
+     ]
+    },
+    {
+     "key_code": 37,
+     "key_name": "#",
+     "commands": [
+      ">irda M38186 B21,22,1,21,64,1 P170,171 L0070713EC P21,1786,170,171 L0070713EC P21,1786,170,172 L0070713EC P21\r\n"
+     ]
+    }
+   ]
+  },
+  {
+   "device": "appletv",
+   "apk": "KlikRnext_0.985_APKPure",
+   "source": "assets/appletv.json",
+   "key_count": 8,
+   "commands": [
+    {
+     "key_code": 10,
+     "key_name": "menu",
+     "commands": [
+      ">irda M38554 B18,23,1,18,66,1 P347,174 L0EE870274 P19,1561,345,87,19,3706,345,88,18\r\n",
+      ">irda M38554 B18,22,1,18,66,1 P347,174 L0EE870274 P19,1562,345,87,19,3707,345,87,19\r\n"
+     ]
+    },
+    {
+     "key_code": 8,
+     "key_name": "play",
+     "commands": [
+      ">irda M38554 B19,22,1,19,65,1 P347,173 L0EE875E74 P19,1394,345,174 L0EE870474 P19,1560,345,88,18\r\n",
+      ">irda M38647 B19,23,1,19,65,1 P346,173 L0EE875E74 P19,1398,345,173 L0EE870474 P19\r\n"
+     ]
+    },
+    {
+     "key_code": 51,
+     "key_name": "pause",
+     "commands": [
+      ">irda M38554 B19,22,1,19,65,1 P347,173 L0EE875E74 P19,1394,345,173 L0EE870474 P19\r\n",
+      ">irda M38554 B19,22,1,19,66,1 P346,173 L0EE875E74 P18,1395,345,174 L0EE870474 P19\r\n"
+     ]
+    },
+    {
+     "key_code": 13,
+     "key_name": "up",
+     "commands": [
+      ">irda M38554 B18,22,1,18,65,1 P347,174 L0EE870B74 P19,1475,345,87,19,3704,347,87,19\r\n",
+      ">irda M38554 B19,22,1,19,66,1 P347,173 L0EE870B74 P19,1473,345,87,19\r\n"
+     ]
+    },
+    {
+     "key_code": 14,
+     "key_name": "down",
+     "commands": [
+      ">irda M38647 B19,22,1,19,66,1 P347,174 L0EE870D74 P19,1478,345,88,17\r\n",
+      ">irda M38554 B18,22,1,18,65,1 P346,174 L0EE870D74 P19,1474,345,87,19\r\n"
+     ]
+    },
+    {
+     "key_code": 15,
+     "key_name": "left",
+     "commands": [
+      ">irda M38554 B19,22,1,19,65,1 P347,173 L0EE870874 P19,1560,345,87,18\r\n",
+      ">irda M38554 B19,22,1,19,66,1 P347,173 L0EE870874 P19,1562,345,88,17\r\n"
+     ]
+    },
+    {
+     "key_code": 16,
+     "key_name": "right",
+     "commands": [
+      ">irda M38554 B19,22,1,19,66,1 P347,173 L0EE870774 P19,1474,345,87,18\r\n",
+      ">irda M38554 B18,22,1,18,66,1 P346,174 L0EE870774 P19,1474,345,87,19\r\n"
+     ]
+    },
+    {
+     "key_code": 17,
+     "key_name": "ok",
+     "commands": [
+      ">irda M38647 B18,24,1,18,66,1 P347,174 L0EE875D74 P18,1398,345,175 L0EE870474 P18\r\n",
+      ">irda M38554 B18,23,1,18,66,1 P346,174 L0EE875D74 P18,1395,345,173 L0EE870474 P18\r\n"
+     ]
+    }
+   ]
+  },
+  {
+   "device": "roku",
+   "apk": "KlikRnext_0.985_APKPure",
+   "source": "assets/roku.json",
+   "key_count": 13,
+   "commands": [
+    {
+     "key_code": 10,
+     "key_name": "menu",
+     "commands": [
+      ">irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF00FF P19,1308,340,87,18\r\n",
+      ">irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF00FF P19,1308,340,87,18\r\n"
+     ]
+    },
+    {
+     "key_code": 49,
+     "key_name": "left",
+     "commands": [
+      ">irda M38929 B20,23,1,20,64,1 P340,174 L0EAC26699 P20,1476,339,174 L0EAC2E619 P20\r\n",
+      ">irda M38929 B20,23,1,20,64,1 P340,174 L0EAC26699 P20,1476,339,174 L0EAC2E619 P20\r\n"
+     ]
+    },
+    {
+     "key_code": 50,
+     "key_name": "replay",
+     "commands": [
+      ">irda M38554 B20,21,1,20,63,1 P342,173 L0EAC27887 P20,1525,341,173 L0EAC27887 P20,1524,341,173 L0EAC27887 P20,1524,341,173 L0EAC27887 P19\r\n",
+      ">irda M38554 B20,21,1,20,63,1 P342,173 L0EAC27887 P20,1524,341,173 L0EAC27887 P20,1524,341,173 L0EAC27887 P20,1525,341,173 L0EAC27887 P19\r\n"
+     ]
+    },
+    {
+     "key_code": 39,
+     "key_name": "star",
+     "commands": [
+      ">irda M38554 R1 B19,22,1,19,64,1 P339,171 L0EAC2619E P19,1482\r\n",
+      ">irda M38554 R1 B19,22,1,19,64,1 P339,171 L0EAC2619E P19,1482\r\n"
+     ]
+    },
+    {
+     "key_code": 36,
+     "key_name": "rewind",
+     "commands": [
+      ">irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF06F9 P19,1308,340,87,18\r\n",
+      ">irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF06F9 P19,1308,340,87,18\r\n"
+     ]
+    },
+    {
+     "key_code": 8,
+     "key_name": "play",
+     "commands": [
+      ">irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF07F8 P19,1308,340,87,18\r\n",
+      ">irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF07F8 P19,1309,340,87,18\r\n"
+     ]
+    },
+    {
+     "key_code": 51,
+     "key_name": "pause",
+     "commands": [
+      ">irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF07F8 P19,1308,340,87,18\r\n",
+      ">irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF07F8 P19,1308,340,87,18\r\n"
+     ]
+    },
+    {
+     "key_code": 37,
+     "key_name": "forward",
+     "commands": [
+      ">irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF08F7 P19,1309,340,87,18\r\n",
+      ">irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF08F7 P19,1308,340,87,18\r\n"
+     ]
+    },
+    {
+     "key_code": 13,
+     "key_name": "up",
+     "commands": [
+      ">irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF01FE P19,1308,340,87,18\r\n",
+      ">irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF01FE P19,1309,340,87,18\r\n"
+     ]
+    },
+    {
+     "key_code": 14,
+     "key_name": "down",
+     "commands": [
+      ">irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF05FA P19,1308,340,86,19\r\n",
+      ">irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF05FA P19,1309,340,87,18\r\n"
+     ]
+    },
+    {
+     "key_code": 15,
+     "key_name": "left",
+     "commands": [
+      ">irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF02FD P19,1309,340,87,18\r\n",
+      ">irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF02FD P19,1309,340,87,18\r\n"
+     ]
+    },
+    {
+     "key_code": 16,
+     "key_name": "right",
+     "commands": [
+      ">irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF04FB P19,1308,340,87,18\r\n",
+      ">irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF04FB P19,1309,340,87,18\r\n"
+     ]
+    },
+    {
+     "key_code": 17,
+     "key_name": "ok",
+     "commands": [
+      ">irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF03FC P19,1309,340,87,18\r\n",
+      ">irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF03FC P19,1309,340,87,18\r\n"
+     ]
+    }
+   ]
+  },
+  {
+   "device": "tv_pane1",
+   "apk": "KlikRnext_0.9.9.1_APKPure",
+   "source": "klikr.mp4:t_temp_tv",
+   "key_count": 30,
+   "commands": [
+    {
+     "key_code": 1,
+     "key_name": "power",
+     "commands": [
+      ">irda M38186 B21,22,1,21,64,1 P170,171 L0070702FD P21,1786,170,171 L0070702FD P21,1787,170,171 L0070702FD P21,1788,170,171 L0070702FD P21\r\n"
+     ]
+    },
+    {
+     "key_code": 2,
+     "key_name": "input",
+     "commands": [
+      ">irda M38186 B21,22,1,21,64,1 P170,171 L0070701FE P21,1788,170,171 L0070701FE P21,1788,170,171 L0070701FE P21\r\n"
+     ]
+    },
+    {
+     "key_code": 3,
+     "key_name": "channel up",
+     "commands": [
+      ">irda M38186 B21,22,1,21,64,1 P170,171 L0070712ED P21,1788,170,171 L0070712ED P21,1788,170,171 L0070712ED P21\r\n"
+     ]
+    },
+    {
+     "key_code": 4,
+     "key_name": "channel down",
+     "commands": [
+      ">irda M38186 B21,21,1,21,64,1 P170,171 L0070710EF P21,1787,170,171 L0070710EF P21,1787,170,171 L0070710EF P21\r\n"
+     ]
+    },
+    {
+     "key_code": 5,
+     "key_name": "volume down",
+     "commands": [
+      ">irda M38186 B21,22,1,21,64,1 P170,171 L007070BF4 P21,1786,170,171 L007070BF4 P21\r\n"
+     ]
+    },
+    {
+     "key_code": 6,
+     "key_name": "volume up",
+     "commands": [
+      ">irda M38186 B21,21,1,21,64,1 P170,172 L0070707F8 P21,1787,170,172 L0070707F8 P21\r\n"
+     ]
+    },
+    {
+     "key_code": 7,
+     "key_name": "red",
+     "commands": [
+      ">irda M38186 B21,22,1,21,64,1 P170,171 L007076C93 P21,1786,170,172 L007076C93 P21,1786,170,171 L007076C93 P21\r\n"
+     ]
+    },
+    {
+     "key_code": 8,
+     "key_name": "green",
+     "commands": [
+      ">irda M38186 B21,22,1,21,64,1 P170,171 L0070714EB P20,1786,170,171 L0070714EB P21\r\n"
+     ]
+    },
+    {
+     "key_code": 9,
+     "key_name": "yellow",
+     "commands": [
+      ">irda M38186 B21,21,1,21,64,1 P170,171 L0070715EA P21,1787,170,171 L0070715EA P21\r\n"
+     ]
+    },
+    {
+     "key_code": 10,
+     "key_name": "blue",
+     "commands": [
+      ">irda M38186 B21,22,1,21,64,1 P170,171 L0070716E9 P21,1788,170,171 L0070716E9 P21,1788,170,171 L0070716E9 P21\r\n"
+     ]
+    },
+    {
+     "key_code": 11,
+     "key_name": "menu",
+     "commands": [
+      ">irda M38186 B21,22,1,21,64,1 P170,171 L007071AE5 P21,1787,170,171 L007071AE5 P21,1787,170,171 L007071AE5 P21\r\n"
+     ]
+    },
+    {
+     "key_code": 12,
+     "key_name": "return",
+     "commands": [
+      ">irda M38186 B21,22,1,21,64,1 P170,171 L0070758A7 P21,1786,170,171 L0070758A7 P21,1786,170,171 L0070758A7 P21\r\n"
+     ]
+    },
+    {
+     "key_code": 13,
+     "key_name": "mute",
+     "commands": [
+      ">irda M38186 B21,22,1,21,64,1 P170,171 L007070FF0 P21,1787,170,171 L007070FF0 P21,1787,170,171 L007070FF0 P21\r\n"
+     ]
+    },
+    {
+     "key_code": 15,
+     "key_name": "up",
+     "commands": [
+      ">irda M38186 B21,21,1,21,64,1 P170,171 L00707609F P21,1786,170,171 L00707609F P21\r\n"
+     ]
+    },
+    {
+     "key_code": 16,
+     "key_name": "down",
+     "commands": [
+      ">irda M38186 B21,22,1,21,64,1 P170,171 L00707619E P21,1787,170,171 L00707619E P21,1788,170,171 L00707619E P21\r\n"
+     ]
+    },
+    {
+     "key_code": 17,
+     "key_name": "left",
+     "commands": [
+      ">irda M38186 B20,22,1,20,65,1 P170,171 L00707659A P21,1786,170,171 L00707659A P21,1786,170,171 L00707659A P20\r\n"
+     ]
+    },
+    {
+     "key_code": 18,
+     "key_name": "right",
+     "commands": [
+      ">irda M38186 B20,21,1,20,65,1 P170,171 L00707629D P21,1788,170,171 L00707629D P20,1788,170,171 L00707629D P20\r\n"
+     ]
+    },
+    {
+     "key_code": 19,
+     "key_name": "ok",
+     "commands": [
+      ">irda M38186 B21,22,1,21,64,1 P170,171 L007076897 P21,1786,170,171 L007076897 P21,1786,170,171 L007076897 P21\r\n"
+     ]
+    },
+    {
+     "key_code": 26,
+     "key_name": "one",
+     "commands": [
+      ">irda M38095 B21,21,1,21,64,1 P170,170 L0070704FB P21,1782,170,171 L0070704FB P21\r\n"
+     ]
+    },
+    {
+     "key_code": 27,
+     "key_name": "two",
+     "commands": [
+      ">irda M38186 B21,22,1,21,64,1 P170,171 L0070705FA P21,1787,170,171 L0070705FA P21,1787,170,171 L0070705FA P21\r\n"
+     ]
+    },
+    {
+     "key_code": 28,
+     "key_name": "three",
+     "commands": [
+      ">irda M38186 B21,21,1,21,64,1 P170,171 L0070706F9 P21,1788,170,171 L0070706F9 P20,1788,170,171 L0070706F9 P21\r\n"
+     ]
+    },
+    {
+     "key_code": 29,
+     "key_name": "four",
+     "commands": [
+      ">irda M38186 B21,21,1,21,64,1 P170,171 L0070708F7 P21,1786,170,171 L0070708F7 P21\r\n"
+     ]
+    },
+    {
+     "key_code": 30,
+     "key_name": "five",
+     "commands": [
+      ">irda M38186 B21,21,1,21,64,1 P170,171 L0070709F6 P21,1787,170,171 L0070709F6 P20,1786,170,171 L0070709F6 P21\r\n"
+     ]
+    },
+    {
+     "key_code": 31,
+     "key_name": "six",
+     "commands": [
+      ">irda M38186 B21,22,1,21,64,1 P170,171 L007070AF5 P21,1786,170,171 L007070AF5 P21,1787,170,171 L007070AF5 P21\r\n"
+     ]
+    },
+    {
+     "key_code": 32,
+     "key_name": "seven",
+     "commands": [
+      ">irda M38186 B21,22,1,21,64,1 P170,171 L007070CF3 P21,1787,170,171 L007070CF3 P21\r\n"
+     ]
+    },
+    {
+     "key_code": 33,
+     "key_name": "eight",
+     "commands": [
+      ">irda M38186 B20,21,1,20,65,1 P170,171 L007070DF2 P21,1787,170,171 L007070DF2 P20\r\n"
+     ]
+    },
+    {
+     "key_code": 34,
+     "key_name": "nine",
+     "commands": [
+      ">irda M38186 B21,22,1,21,64,1 P170,171 L007070EF1 P21,1788,170,171 L007070EF1 P21,1788,170,171 L007070EF1 P21\r\n"
+     ]
+    },
+    {
+     "key_code": 35,
+     "key_name": "zero",
+     "commands": [
+      ">irda M38186 B21,22,1,21,64,1 P170,171 L0070711EE P21,1786,170,171 L0070711EE P21,1786,170,171 L0070711EE P21\r\n"
+     ]
+    },
+    {
+     "key_code": 36,
+     "key_name": "*",
+     "commands": [
+      ">irda M38186 B21,21,1,21,64,1 P170,172 L0070723DC P21,1786,170,172 L0070723DC P21\r\n"
+     ]
+    },
+    {
+     "key_code": 37,
+     "key_name": "#",
+     "commands": [
+      ">irda M38186 B21,22,1,21,64,1 P170,171 L0070713EC P21,1786,170,171 L0070713EC P21,1786,170,172 L0070713EC P21\r\n"
+     ]
+    }
+   ]
+  },
+  {
+   "device": "appletv",
+   "apk": "KlikRnext_0.9.9.1_APKPure",
+   "source": "assets/appletv.json",
+   "key_count": 8,
+   "commands": [
+    {
+     "key_code": 10,
+     "key_name": "key_menu",
+     "commands": [
+      ">irda M38554 B18,23,1,18,66,1 P347,174 L0EE870274 P19,1561,345,87,19,3706,345,88,18\r\n",
+      ">irda M38554 B18,22,1,18,66,1 P347,174 L0EE870274 P19,1562,345,87,19,3707,345,87,19\r\n"
+     ]
+    },
+    {
+     "key_code": 8,
+     "key_name": "key_play",
+     "commands": [
+      ">irda M38554 B19,22,1,19,65,1 P347,173 L0EE875E74 P19,1394,345,174 L0EE870474 P19,1560,345,88,18\r\n",
+      ">irda M38647 B19,23,1,19,65,1 P346,173 L0EE875E74 P19,1398,345,173 L0EE870474 P19\r\n"
+     ]
+    },
+    {
+     "key_code": 51,
+     "key_name": "key_pause",
+     "commands": [
+      ">irda M38554 B19,22,1,19,65,1 P347,173 L0EE875E74 P19,1394,345,173 L0EE870474 P19\r\n",
+      ">irda M38554 B19,22,1,19,66,1 P346,173 L0EE875E74 P18,1395,345,174 L0EE870474 P19\r\n"
+     ]
+    },
+    {
+     "key_code": 13,
+     "key_name": "key_up",
+     "commands": [
+      ">irda M38554 B18,22,1,18,65,1 P347,174 L0EE870B74 P19,1475,345,87,19,3704,347,87,19\r\n",
+      ">irda M38554 B19,22,1,19,66,1 P347,173 L0EE870B74 P19,1473,345,87,19\r\n"
+     ]
+    },
+    {
+     "key_code": 14,
+     "key_name": "key_down",
+     "commands": [
+      ">irda M38647 B19,22,1,19,66,1 P347,174 L0EE870D74 P19,1478,345,88,17\r\n",
+      ">irda M38554 B18,22,1,18,65,1 P346,174 L0EE870D74 P19,1474,345,87,19\r\n"
+     ]
+    },
+    {
+     "key_code": 15,
+     "key_name": "key_left",
+     "commands": [
+      ">irda M38554 B19,22,1,19,65,1 P347,173 L0EE870874 P19,1560,345,87,18\r\n",
+      ">irda M38554 B19,22,1,19,66,1 P347,173 L0EE870874 P19,1562,345,88,17\r\n"
+     ]
+    },
+    {
+     "key_code": 16,
+     "key_name": "key_right",
+     "commands": [
+      ">irda M38554 B19,22,1,19,66,1 P347,173 L0EE870774 P19,1474,345,87,18\r\n",
+      ">irda M38554 B18,22,1,18,66,1 P346,174 L0EE870774 P19,1474,345,87,19\r\n"
+     ]
+    },
+    {
+     "key_code": 17,
+     "key_name": "key_ok",
+     "commands": [
+      ">irda M38647 B18,24,1,18,66,1 P347,174 L0EE875D74 P18,1398,345,175 L0EE870474 P18\r\n",
+      ">irda M38554 B18,23,1,18,66,1 P346,174 L0EE875D74 P18,1395,345,173 L0EE870474 P18\r\n"
+     ]
+    }
+   ]
+  },
+  {
+   "device": "roku",
+   "apk": "KlikRnext_0.9.9.1_APKPure",
+   "source": "assets/roku.json",
+   "key_count": 13,
+   "commands": [
+    {
+     "key_code": 10,
+     "key_name": "key_menu",
+     "commands": [
+      ">irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF00FF P19,1308,340,87,18\r\n",
+      ">irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF00FF P19,1308,340,87,18\r\n"
+     ]
+    },
+    {
+     "key_code": 49,
+     "key_name": "key_left",
+     "commands": [
+      ">irda M38929 B20,23,1,20,64,1 P340,174 L0EAC26699 P20,1476,339,174 L0EAC2E619 P20\r\n",
+      ">irda M38929 B20,23,1,20,64,1 P340,174 L0EAC26699 P20,1476,339,174 L0EAC2E619 P20\r\n"
+     ]
+    },
+    {
+     "key_code": 50,
+     "key_name": "replay",
+     "commands": [
+      ">irda M38554 B20,21,1,20,63,1 P342,173 L0EAC27887 P20,1525,341,173 L0EAC27887 P20,1524,341,173 L0EAC27887 P20,1524,341,173 L0EAC27887 P19\r\n",
+      ">irda M38554 B20,21,1,20,63,1 P342,173 L0EAC27887 P20,1524,341,173 L0EAC27887 P20,1524,341,173 L0EAC27887 P20,1525,341,173 L0EAC27887 P19\r\n"
+     ]
+    },
+    {
+     "key_code": 39,
+     "key_name": "key_star",
+     "commands": [
+      ">irda M38554 R1 B19,22,1,19,64,1 P339,171 L0EAC2619E P19,1482\r\n",
+      ">irda M38554 R1 B19,22,1,19,64,1 P339,171 L0EAC2619E P19,1482\r\n"
+     ]
+    },
+    {
+     "key_code": 36,
+     "key_name": "key_rewind",
+     "commands": [
+      ">irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF06F9 P19,1308,340,87,18\r\n",
+      ">irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF06F9 P19,1308,340,87,18\r\n"
+     ]
+    },
+    {
+     "key_code": 8,
+     "key_name": "key_play",
+     "commands": [
+      ">irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF07F8 P19,1308,340,87,18\r\n",
+      ">irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF07F8 P19,1309,340,87,18\r\n"
+     ]
+    },
+    {
+     "key_code": 51,
+     "key_name": "key_pause",
+     "commands": [
+      ">irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF07F8 P19,1308,340,87,18\r\n",
+      ">irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF07F8 P19,1308,340,87,18\r\n"
+     ]
+    },
+    {
+     "key_code": 37,
+     "key_name": "key_ff",
+     "commands": [
+      ">irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF08F7 P19,1309,340,87,18\r\n",
+      ">irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF08F7 P19,1308,340,87,18\r\n"
+     ]
+    },
+    {
+     "key_code": 13,
+     "key_name": "key_up",
+     "commands": [
+      ">irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF01FE P19,1308,340,87,18\r\n",
+      ">irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF01FE P19,1309,340,87,18\r\n"
+     ]
+    },
+    {
+     "key_code": 14,
+     "key_name": "key_down",
+     "commands": [
+      ">irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF05FA P19,1308,340,86,19\r\n",
+      ">irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF05FA P19,1309,340,87,18\r\n"
+     ]
+    },
+    {
+     "key_code": 15,
+     "key_name": "key_left",
+     "commands": [
+      ">irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF02FD P19,1309,340,87,18\r\n",
+      ">irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF02FD P19,1309,340,87,18\r\n"
+     ]
+    },
+    {
+     "key_code": 16,
+     "key_name": "key_right",
+     "commands": [
+      ">irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF04FB P19,1308,340,87,18\r\n",
+      ">irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF04FB P19,1309,340,87,18\r\n"
+     ]
+    },
+    {
+     "key_code": 17,
+     "key_name": "key_ok",
+     "commands": [
+      ">irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF03FC P19,1309,340,87,18\r\n",
+      ">irda M38554 B19,22,1,19,65,1 P341,172 L0BEEF03FC P19,1309,340,87,18\r\n"
+     ]
+    }
+   ]
+  }
+ ]
+}

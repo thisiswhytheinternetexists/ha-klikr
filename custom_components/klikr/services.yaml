@@ -1,0 +1,51 @@
+learn:
+  name: Learn IR code
+  description: >-
+    Puts the KlikR into learning mode and captures one key press from the
+    original remote. Point the remote at the KL-001 and press the key within
+    the timeout. The captured frame is stored and a button appears for it.
+  fields:
+    cfg_entry_id:
+      name: Config entry
+      description: The KlikR config entry to use.
+      required: true
+      selector:
+        config_entry:
+          integration: klikr
+    key_name:
+      name: Key name
+      description: 'Name for the captured key, e.g. "samsung.power".'
+      required: true
+      selector:
+        text:
+    timeout:
+      name: Timeout
+      description: Seconds to wait for the key press.
+      required: false
+      default: 20
+      selector:
+        number:
+          min: 5
+          max: 120
+          step: 1
+          unit_of_measurement: s
+
+send_raw:
+  name: Send raw frame
+  description: >-
+    Sends a raw KlikR waveform, e.g. "M38186 B21,22,1,21,64,1 P170,171
+    L0070702FD ...". Use it to send frames captured elsewhere.
+  fields:
+    cfg_entry_id:
+      name: Config entry
+      description: The KlikR config entry to use.
+      required: true
+      selector:
+        config_entry:
+          integration: klikr
+    raw:
+      name: Raw frame
+      description: Waveform without the ">irda " prefix.
+      required: true
+      selector:
+        text:

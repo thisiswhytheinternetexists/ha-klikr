@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.vandenheste.klikr" platformBuildVersionCode="23" platformBuildVersionName="6.0-2704002">
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.MOUNT_UNMOUNT_FILESYSTEMS"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.BLUETOOTH"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN"/>
+    <uses-permission android:name="android.permission.INTERACT_ACROSS_USERS_FULL"/>
+    <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
+    <uses-permission android:name="android.permission.VIBRATE"/>
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-permission android:name="android.permission.GET_ACCOUNTS"/>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <uses-permission android:name="android.permission.PROCESS_OUTGOING_CALLS"/>
+    <uses-feature android:name="android.hardware.telephony" android:required="false"/>
+    <application android:allowBackup="true" android:icon="@mipmap/icon_klikr" android:label="@string/app_name" android:name="com.vandenheste.klikr.application.MyApplication" android:supportsRtl="true" android:theme="@style/Theme.AppCompat.Light.NoActionBar">
+        <meta-data android:name="com.parse.APPLICATION_ID" android:value="@string/parse_app_id"/>
+        <meta-data android:name="com.parse.CLIENT_KEY" android:value="@string/parse_client_key"/>
+        <meta-data android:name="com.facebook.sdk.ApplicationId" android:value="@string/facebook_app_id"/>
+        <activity android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize" android:label="@string/app_name" android:name="com.facebook.FacebookActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+        <meta-data android:name="com.google.android.gms.version" android:value="@integer/google_play_services_version"/>
+        <activity android:label="@string/app_name" android:name="com.vandenheste.klikr.view.LaunchActivity" android:screenOrientation="portrait" android:theme="@android:style/Theme.NoTitleBar.Fullscreen">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:name="com.vandenheste.klikr.view.MainActivity" android:screenOrientation="portrait" android:theme="@style/Theme.AppCompat.Light.NoActionBar"/>
+        <activity android:name="com.vandenheste.klikr.view.SignInActivity" android:screenOrientation="portrait" android:theme="@style/Theme.AppCompat.Light.NoActionBar" android:windowSoftInputMode="stateHidden|adjustResize"/>
+        <activity android:name="com.vandenheste.klikr.view.SignUpActivity" android:screenOrientation="portrait" android:theme="@style/Theme.AppCompat.Light.NoActionBar" android:windowSoftInputMode="stateHidden|adjustResize"/>
+        <activity android:name="com.vandenheste.klikr.view.HomeActivity" android:screenOrientation="portrait" android:theme="@style/Theme.AppCompat.Light.NoActionBar" android:windowSoftInputMode="stateHidden"/>
+        <activity android:name="com.vandenheste.klikr.view.SelectRoomTypeActivity" android:screenOrientation="portrait" android:windowSoftInputMode="stateHidden"/>
+        <activity android:label="@string/app_name" android:name="com.vandenheste.klikr.view.NameRoomActivity" android:screenOrientation="portrait"/>
+        <activity android:label="@string/app_name" android:launchMode="singleTask" android:name="com.vandenheste.klikr.view.RoomDetailActivity" android:screenOrientation="portrait"/>
+        <activity android:label="@string/app_name" android:name="com.vandenheste.klikr.view.SearchDevicesActivity" android:screenOrientation="portrait"/>
+        <activity android:label="@string/app_name" android:name="com.vandenheste.klikr.view.SelectDeviceTypeActivity" android:screenOrientation="portrait"/>
+        <activity android:label="@string/app_name" android:name="com.vandenheste.klikr.view.NameDeviceActivity" android:screenOrientation="portrait"/>
+        <activity android:label="@string/app_name" android:name="com.vandenheste.klikr.view.SearchBrandActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustNothing|stateHidden"/>
+        <activity android:label="@string/app_name" android:name="com.vandenheste.klikr.view.LearningActivity" android:screenOrientation="portrait"/>
+        <activity android:label="@string/app_name" android:name="com.vandenheste.klikr.view.VoiceControlActivity" android:screenOrientation="portrait" android:theme="@style/VoiceActivity"/>
+        <activity android:label="@string/app_name" android:name="com.vandenheste.klikr.view.ClipPictureActivity" android:screenOrientation="portrait"/>
+        <service android:enabled="true" android:name="com.etek.bluetoothlib.observer.MainService"/>
+        <activity android:name="com.vandenheste.klikr.view.QRCreateActivity" android:screenOrientation="portrait" android:theme="@style/Theme.AppCompat.Light.NoActionBar"/>
+        <activity android:name="com.vandenheste.klikr.view.CaptureActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.vandenheste.klikr.view.RemoteTestActivity" android:screenOrientation="portrait"/>
+        <activity android:label="@string/app_name" android:name="com.vandenheste.klikr.view.SettingActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.vandenheste.klikr.view.OtherRemoteActivity" android:screenOrientation="portrait"/>
+        <activity android:label="@string/app_name" android:name="com.vandenheste.klikr.view.UpdateActivity" android:screenOrientation="portrait"/>
+        <activity android:label="@string/app_name" android:name="com.vandenheste.klikr.view.UpdateFirmActivity" android:screenOrientation="portrait" android:theme="@style/UpdateFirm"/>
+        <activity android:label="@string/app_name" android:name="com.vandenheste.klikr.view.SelectStreamActivity" android:screenOrientation="portrait" android:windowSoftInputMode="stateHidden|adjustResize"/>
+        <activity android:name="com.vandenheste.klikr.view.AddKlikrActivity" android:screenOrientation="portrait"/>
+        <receiver android:name="com.vandenheste.klikr.broadcast.PhoneReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.PHONE_STATE"/>
+                <action android:name="android.intent.action.NEW_OUTGOING_CALL"/>
+            </intent-filter>
+        </receiver>
+        <activity android:name="com.vandenheste.klikr.view.VersionActivity" android:screenOrientation="portrait"/>
+        <activity android:excludeFromRecents="true" android:exported="false" android:name="com.google.android.gms.auth.api.signin.internal.SignInHubActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+    </application>
+</manifest>
