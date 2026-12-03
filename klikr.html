@@ -90,7 +90,8 @@
     </div>
     <div class="pill" style="margin-top:8px">
       Connect, then point the original remote at the KlikR and press a button
-      while learning. The device answers with the captured waveform.
+      while learning — a short press is enough. Holding the button down makes
+      the remote resend repeatedly and can produce a long, noisy capture.
     </div>
   </div>
 
@@ -187,7 +188,6 @@ function log(text, cls) {
   while (els.log.childNodes.length > 400) els.log.removeChild(els.log.firstChild);
   els.log.scrollTop = els.log.scrollHeight;
 }
-const brief = s => (s.length > 72 ? s.slice(0, 72) + '…' : s);
 function status(msg, err) { els.status.textContent = msg; els.status.style.color = err ? 'var(--err)' : ''; }
 function setDot(mode) { els.dot.className = mode; }
 function banner(msg, err) { els.banner.textContent = msg; els.banner.className = err ? 'err' : 'info'; }
@@ -200,13 +200,23 @@ function saveCmds() {
 }
 
 /* ---------- protocol engine ---------- */
+/* Live captures may contain tokens (e.g. C<n>) outside the grammar recovered
+   from the APK — measured on hardware, 2026-12-02. The device is the
+   authority: accept any complete ">irda" line verbatim; the strict grammar
+   stays a warning, never a gate. */
+function matchLearnCapture(line) {
+  if (!line.toLowerCase().startsWith('>irda')) return null;
+  const frame = normalizeFrame(line);
+  return frame || null;
+}
 function onLine(line) {
-  log(brief(line), 'rx');
+  log(line, 'rx');
   for (const c of collectors) c.lines.push(line);
   if (learnCtx) {
     if (/^err/i.test(line)) { const w = learnCtx; learnCtx = null; w.reject(new Error('device reported learn failure (err)')); }
-    else if (line.toLowerCase().startsWith('>irda') && validateFrame(line)) {
-      const w = learnCtx; learnCtx = null; w.resolve(normalizeFrame(line));
+    else {
+      const frame = matchLearnCapture(line);
+      if (frame) { const w = learnCtx; learnCtx = null; w.resolve(frame); }
     }
   }
 }
@@ -217,7 +227,7 @@ async function writeChunk(u8) {
   else await char.writeValue(u8);
 }
 async function exchange(cmd, waitMs = 1000, pred = null) {
-  log(brief(cmd), 'tx');
+  log(cmd, 'tx');
   const c = { lines: [] };
   collectors.push(c);
   try {
@@ -344,6 +354,7 @@ els.learn.onclick = async () => {
   try {
     await exchange('>sr', 250);
     const frame = await withTimeout(capture, LEARN_TIMEOUT_MS, 'learn timed out after 30 s');
+    log('captured ' + frame.length + '-char waveform' + (validateFrame(frame) ? '' : ' (non-standard tokens — accepted verbatim)'), 'sys');
     cmds.push({ id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()), name, frame });
     saveCmds(); render();
     els.lname.value = '';
@@ -368,7 +379,8 @@ function enqueue(fn) {
 }
 async function doSend(frame) {
   frame = normalizeFrame(frame);
-  if (!validateFrame(frame)) throw new Error('malformed frame: ' + frame.slice(0, 60));
+  if (!frame) throw new Error('empty frame');
+  if (!validateFrame(frame)) log('frame is outside the documented grammar — sending verbatim', 'sys');
   const lines = await exchange('>irda ' + frame, 900, l => /ok\s*\[irda\]/i.test(l));
   if (!lines.some(l => /ok\s*\[irda\]/i.test(l))) log('no receipt ack from device', 'err');
 }
@@ -428,7 +440,7 @@ async function autoreconnect() {
 })();
 
 /* debug handle (also used by automated tests) */
-window.klikrDebug = { LineParser, normalizeFrame, validateFrame, frameToChunks, CHUNK, FRAME_RE, get state() { return { device: !!device, char: !!char, cmds }; } };
+window.klikrDebug = { LineParser, normalizeFrame, validateFrame, frameToChunks, CHUNK, FRAME_RE, log, matchLearnCapture, get state() { return { device: !!device, char: !!char, cmds }; } };
 </script>
 </body>
 </html>

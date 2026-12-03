@@ -180,6 +180,26 @@ leading nibble is handled by the firmware and the Roku/Apple/Samsung sets in
 order of the standard Samsung `E0E0 40 BF` power code (`0x07` reversed = `0xE0`,
 `0x02`→`0x40`, `0xFD`→`0xBF`).
 
+### Amendment (2026-12-02, measured live): captures can exceed this grammar
+
+A fresh `>sr` capture observed via the web remote began:
+
+    >irda M38095 B20,21,1,20,64,1 P170,170 L0070758A7 P20,1790,169,170 C30 P…
+
+`C<n>` is not among the tokens above, absent from the firmware's format
+strings, and absent from every app-stored frame; the line was longer than this
+fragment (the capturing UI truncated it at the time — full-line capture
+pending the next learn). Semantics unknown **[?]**.
+
+Rule for every client: this grammar describes what the *app* stored, not what
+the *device* emits. Never gate on it when consuming `>sr` output — accept
+`>irda` capture lines verbatim, store them verbatim, replay them verbatim.
+It remains useful as a sanity check for frames extracted from the app's
+databases. The Python gates (`extract_learned_frame`, `ble.py:send_ir`,
+`runtime.py:send_frame`, the `send_raw` service handler) shipped with this
+exact bug and were relaxed the same day, after the fix was confirmed
+end-to-end on the web remote: accept or warn, never block.
+
 ---
 
 ## 5. Firmware image in the APK

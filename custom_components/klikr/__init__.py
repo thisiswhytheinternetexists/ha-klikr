@@ -30,7 +30,7 @@ from .const import (
     SERVICE_LEARN,
     SERVICE_SEND_RAW,
 )
-from .protocol import normalize_frame, validate_frame
+from .protocol import normalize_frame
 from .runtime import KlikrRuntime
 
 _LOGGER = logging.getLogger(__name__)
@@ -130,7 +130,10 @@ def _async_register_services(hass: HomeAssistant) -> None:
     async def _handle_send_raw(call: ServiceCall) -> None:
         runtime = _runtime_from_call(hass, call)
         frame = normalize_frame(str(call.data["raw"]))
-        if not validate_frame(frame):
+        if not frame:
+            # Out-of-grammar frames are NOT rejected: live captures can carry
+            # tokens outside the APK-derived grammar (C<n>, measured 2026-12-02)
+            # — runtime.send_frame warns and sends verbatim.
             raise ServiceValidationError(
                 "raw must be a KlikR waveform like "
                 "'M38186 B21,22,1,21,64,1 P170,171 L0070702FD ...'"

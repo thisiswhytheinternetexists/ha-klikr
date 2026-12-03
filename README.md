@@ -55,9 +55,12 @@ bt-check.html              Web Bluetooth / file:// environment check
 scripts/                   bench probes + ha_client_smoke.py (integration client,
                            run against real hardware without HA installed)
 custom_components/klikr/   the Home Assistant integration (self-contained)
-tests/test_protocol.py     20 unit tests for the pure protocol helpers
+custom_components/klikr/brand/  integration icon (from klikr.png)
+hacs.json                  Marketplace/HACS manifest
+tests/test_protocol.py     22 unit tests for the pure protocol helpers
 docs/protocol.md           transport, commands, IR grammar, PIN model, firmware
 docs/home-assistant.md     proxy feasibility, ESPHome config, integration docs
+docs/publishing.md         Marketplace install and catalog checklist
 .venv/                     bleak, for the scripts
 ```
 
@@ -78,14 +81,28 @@ macOS exposes CoreBluetooth UUIDs; Linux/HA uses the MAC address.
 
 ## Home Assistant install
 
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=flix&repository=klikr&category=integration)
+
+Home Assistant 2026.11 and newer ships the [Marketplace](https://www.home-assistant.io/integrations/marketplace/)
+(HACS, built in): Settings → Marketplace → search for "KlikR", or use the badge
+above to add this repository as a custom repository. The Marketplace asks you
+to connect GitHub the first time.
+
+On Home Assistant 2026.10 or older, add `https://github.com/flix/klikr` in HACS
+as a custom repository of category *Integration*.
+
+Either way the integration is discovered automatically once the unit
+advertises; otherwise add it by MAC address. Optional PIN and the bundled code
+sets (tv_pane1 / appletv / roku) are in the integration's Options.
+
+Manual install, no store:
+
 ```bash
 cp -r custom_components/klikr /path/to/ha/config/custom_components/
 ```
 
 Restart HA, then Settings → Devices & Services → Add Integration →
-"KlikR KL-001". It is discovered automatically when the unit advertises;
-otherwise add it by MAC address. Optional PIN and the bundled code sets
-(tv_pane1 / appletv / roku) are in the integration's Options.
+"KlikR KL-001".
 
 What you get:
 

@@ -191,8 +191,15 @@ class KlikrRuntime:
     async def send_frame(self, frame: str) -> None:
         """Connect, handshake, transmit one frame, disconnect."""
         frame = normalize_frame(frame)
+        if not frame:
+            raise HomeAssistantError("not a valid KlikR frame: empty")
         if not validate_frame(frame):
-            raise HomeAssistantError(f"not a valid KlikR frame: {frame[:80]}")
+            # Live-learned frames can carry tokens outside the APK-derived
+            # grammar (measured: C<n>, 2026-12-02) — warn, never block.
+            _LOGGER.warning(
+                "frame outside the documented grammar, sending verbatim: %s...",
+                frame[:80],
+            )
         async with self._lock, self._session() as client:
             try:
                 await client.send_ir(frame)

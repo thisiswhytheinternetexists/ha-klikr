@@ -171,8 +171,16 @@ class KlikrClient:
     async def send_ir(self, frame: str) -> None:
         """Transmit one IR frame. The ack is receipt-only, nothing to verify."""
         frame = normalize_frame(frame)
+        if not frame:
+            raise KlikrError("empty IR frame")
         if not validate_frame(frame):
-            raise KlikrError(f"invalid IR frame: {frame[:60]}...")
+            # Live-learned frames can carry tokens outside the APK-derived
+            # grammar (measured: C<n>, 2026-12-02) — warn, never block.
+            _LOGGER.warning(
+                "%s: frame outside the documented grammar, sending verbatim: %s...",
+                self.address,
+                frame[:60],
+            )
         await self._exchange(f">irda {frame}", timeout=IR_REPLY_TIMEOUT)
 
     async def learn(self, timeout: float) -> str:

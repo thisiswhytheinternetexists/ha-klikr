@@ -104,6 +104,30 @@ class ReplyTests(unittest.TestCase):
             "M38186 B21,22,1,21,64,1 P170,171 L0070702FD P21",
         )
 
+    def test_learned_frame_nonstandard_token(self) -> None:
+        # Measured on hardware 2026-12-02: live captures carry C<n> tokens
+        # that are absent from the APK-derived grammar — accept verbatim.
+        capture = (
+            ">irda M38095 B20,21,1,20,64,1 P170,170 L0070758A7 "
+            "P20,1790,169,170 C30 P21,1790,169,170"
+        )
+        self.assertEqual(
+            extract_learned_frame(["0: ok [irda]", capture]),
+            "M38095 B20,21,1,20,64,1 P170,170 L0070758A7 "
+            "P20,1790,169,170 C30 P21,1790,169,170",
+        )
+
+    def test_learned_frame_ignores_ack_and_empty_payload(self) -> None:
+        self.assertIsNone(extract_learned_frame(["0: ok [irda]"]))
+        self.assertIsNone(extract_learned_frame([">irda"]))
+        self.assertIsNone(
+            extract_learned_frame(["M38186 B21,22,1,21,64,1 P170,171 L0070702FD P21"])
+        )
+        # an empty-payload line must not shadow a later real capture
+        self.assertEqual(
+            extract_learned_frame([">irda", ">irda M1 B2 L3"]), "M1 B2 L3"
+        )
+
     def test_learn_error(self) -> None:
         self.assertTrue(is_learn_error(["err"]))
         self.assertFalse(is_learn_error(["0: ok [irda]"]))

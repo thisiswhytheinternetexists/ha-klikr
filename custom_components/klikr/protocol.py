@@ -9,6 +9,8 @@ mirrors behaviour measured on real hardware (docs/protocol.md):
 - ``0: ok [irda]`` is a receipt ack, returned even for garbage — never a
   validation of the waveform
 - a PIN-gated unit answers ``fail pin`` until the correct ``>pin <code>``
+- live ``>sr`` captures can carry tokens outside the shipped grammar
+  (``C<n>`` measured 2026-12-02) — consume ``>irda`` capture lines verbatim
 """
 
 from __future__ import annotations
@@ -84,10 +86,18 @@ def is_pin_failure(lines: list[str]) -> bool:
 
 
 def extract_learned_frame(lines: list[str]) -> str | None:
-    """Return the waveform from a ``>irda ...`` capture reply, if any."""
+    """Return the waveform from a ``>irda ...`` capture reply, if any.
+
+    Captures are accepted verbatim: live ``>sr`` replies can carry tokens
+    outside the APK-derived grammar (measured: ``C<n>``, 2026-12-02), and the
+    strict gate silently dropped real captures. ``validate_frame`` remains
+    available to callers that want a sanity warning.
+    """
     for line in lines:
-        if line.lower().startswith(">irda") and validate_frame(line):
-            return normalize_frame(line)
+        if line.lower().startswith(">irda"):
+            frame = normalize_frame(line)
+            if frame:
+                return frame
     return None
 
 
