@@ -42,7 +42,7 @@ type KlikrConfigEntry = ConfigEntry[KlikrRuntime]
 _LEARN_SCHEMA = vol.Schema(
     {
         vol.Required("cfg_entry_id"): selector.ConfigEntrySelector(
-            integration=DOMAIN
+            selector.ConfigEntrySelectorConfig(integration=DOMAIN)
         ),
         vol.Required("key_name"): selector.TextSelector(),
         vol.Optional("timeout", default=DEFAULT_LEARN_TIMEOUT): vol.All(
@@ -54,7 +54,7 @@ _LEARN_SCHEMA = vol.Schema(
 _SEND_RAW_SCHEMA = vol.Schema(
     {
         vol.Required("cfg_entry_id"): selector.ConfigEntrySelector(
-            integration=DOMAIN
+            selector.ConfigEntrySelectorConfig(integration=DOMAIN)
         ),
         vol.Required("raw"): selector.TextSelector(),
     }

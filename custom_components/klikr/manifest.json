@@ -4,10 +4,10 @@
   "codeowners": ["@flix"],
   "config_flow": true,
   "dependencies": ["bluetooth"],
-  "documentation": "https://github.com/flix/klikr",
+  "documentation": "https://github.com/thisiswhytheinternetexists/ha-klikr",
   "integration_type": "device",
   "iot_class": "local_push",
-  "issue_tracker": "https://github.com/flix/klikr/issues",
+  "issue_tracker": "https://github.com/thisiswhytheinternetexists/ha-klikr/issues",
   "version": "0.1.0",
   "bluetooth": [
     {

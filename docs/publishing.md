@@ -25,34 +25,25 @@ requirements that Home Assistant does not ship itself.
 `ConfigEntry.runtime_data`, which `__init__.py` uses. Bump it if you rely on
 anything newer.
 
-## Blocker: this repository lives on GitLab
+## Hosting: GitHub
 
-HACS and the Marketplace only read **public GitHub** repositories. The current
-remote is `git@gitlab.com:tiwtie/ha-klikr.git`, so nothing here is installable
-until a GitHub copy exists. It does not have to be the only remote; GitLab can
-stay as a mirror.
+HACS and the Marketplace only read **public** repositories on GitHub. This one
+lives at `github.com/thisiswhytheinternetexists/ha-klikr` (remote `github`),
+with GitLab kept as a mirror. Only the GitHub copy is installable.
+
+Remaining repository settings, which no file in the repo can express — the
+catalog review checks all of them:
 
 ```bash
-# with the GitHub CLI, from the repo root
-gh repo create flix/ha-klikr --public \
+gh repo edit thisiswhytheinternetexists/ha-klikr \
   --description "KlikR KL-001 BLE-to-IR bridge for Home Assistant" \
-  --source . --remote github
-git push github main
-
-# the catalog review checks all three
-gh repo edit flix/ha-klikr \
   --add-topic hacs --add-topic homeassistant --add-topic home-assistant \
   --add-topic integration --add-topic bluetooth --add-topic infrared \
   --enable-issues
 ```
 
-Without `gh`: create an empty public repository in the browser, then
-`git remote add github git@github.com:flix/ha-klikr.git && git push github main`,
-and set description, topics, and issues in the repository settings.
-
-If the GitHub owner is not `flix`, update `documentation`, `issue_tracker`, and
-`codeowners` in `manifest.json`, the My-link in `README.md`, and the commands
-above.
+The description, topics, and Issues toggle have to be set too (browser:
+repository page → About → gear icon).
 
 ## License (required for the catalog)
 
@@ -60,7 +51,7 @@ The catalog review only accepts a license GitHub can identify and OSI approves.
 There is no `LICENSE` file yet. MIT is the usual choice for custom components:
 
 ```bash
-gh repo view flix/ha-klikr --json license   # after adding the file
+gh repo view thisiswhytheinternetexists/ha-klikr --json license   # after adding the file
 ```
 
 Add `LICENSE` (MIT, Apache-2.0, GPL-3.0, ...), commit, and push.
@@ -95,7 +86,8 @@ For the repository to show up in everyone's Marketplace:
 1. Both Actions in `.github/workflows/` pass on the pushed commit, without
    `ignore`.
 2. A full GitHub release exists.
-3. Fork `hacs/default`, branch from `master`, and add `flix/klikr` to the
+3. Fork `hacs/default`, branch from `master`, and add
+   `thisiswhytheinternetexists/ha-klikr` to the
    `integration` file (a JSON list, alphabetical order).
 4. Open the PR from your own account with the template filled in: latest
    release, passing HACS action run, passing hassfest run.
