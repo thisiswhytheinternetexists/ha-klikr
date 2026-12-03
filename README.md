@@ -81,15 +81,16 @@ macOS exposes CoreBluetooth UUIDs; Linux/HA uses the MAC address.
 
 ## Home Assistant install
 
-[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=flix&repository=klikr&category=integration)
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=thisiswhytheinternetexists&repository=ha-klikr&category=integration)
 
 Home Assistant 2026.11 and newer ships the [Marketplace](https://www.home-assistant.io/integrations/marketplace/)
 (HACS, built in): Settings → Marketplace → search for "KlikR", or use the badge
 above to add this repository as a custom repository. The Marketplace asks you
 to connect GitHub the first time.
 
-On Home Assistant 2026.10 or older, add `https://github.com/flix/klikr` in HACS
-as a custom repository of category *Integration*.
+On Home Assistant 2026.10 or older, add
+`https://github.com/thisiswhytheinternetexists/ha-klikr` in HACS as a custom
+repository of category *Integration*.
 
 Either way the integration is discovered automatically once the unit
 advertises; otherwise add it by MAC address. Optional PIN and the bundled code

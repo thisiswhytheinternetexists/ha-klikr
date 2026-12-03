@@ -9,9 +9,10 @@ from bleak import BleakClient
 from bleak.backends.device import BLEDevice
 
 try:  # bleak-retry-connector ships with Home Assistant
-    from bleak_retry_connector import establish_connection
+    from bleak_retry_connector import BleakClientWithServiceCache, establish_connection
 except ImportError:  # pragma: no cover - development fallback
     establish_connection = None  # type: ignore[assignment]
+    BleakClientWithServiceCache = BleakClient  # type: ignore[misc,assignment]
 
 from .const import BLE_CHAR_UUID
 from .protocol import (
@@ -76,12 +77,15 @@ class KlikrClient:
     async def connect(self) -> None:
         """Establish the GATT session and subscribe to notifications."""
         _LOGGER.debug("connecting to %s", self.address)
+        # establish_connection() takes (client_class, device, name) — all three
+        # are required, and the parameter has never been called client_cls.
+        name = self._device.name or self.address
         try:
             if establish_connection is not None:
                 self._client = await establish_connection(
-                    client_cls=BleakClient,
+                    client_class=BleakClientWithServiceCache,
                     device=self._device,
-                    address=self._device.address,
+                    name=name,
                     max_attempts=MAX_CONNECT_ATTEMPTS,
                     timeout=CONNECT_TIMEOUT,
                 )
