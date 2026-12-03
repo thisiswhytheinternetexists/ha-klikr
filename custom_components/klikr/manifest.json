@@ -1,6 +1,12 @@
 {
   "domain": "klikr",
   "name": "KlikR KL-001",
+  "bluetooth": [
+    {
+      "local_name": "KlickR",
+      "connectable": true
+    }
+  ],
   "codeowners": ["@flix"],
   "config_flow": true,
   "dependencies": ["bluetooth"],
@@ -8,11 +14,5 @@
   "integration_type": "device",
   "iot_class": "local_push",
   "issue_tracker": "https://github.com/thisiswhytheinternetexists/ha-klikr/issues",
-  "version": "0.1.0",
-  "bluetooth": [
-    {
-      "local_name": "KlickR",
-      "connectable": true
-    }
-  ]
+  "version": "0.1.0"
 }
