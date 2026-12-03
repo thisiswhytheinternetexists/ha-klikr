@@ -16,6 +16,7 @@ this integration installable, then listed.
 | HACS validation and hassfest CI | `.github/workflows/validate.yml`, `.github/workflows/hassfest.yml` |
 | Install badge (My link) | `README.md` |
 | Translations for custom integrations | `custom_components/klikr/translations/en.json` |
+| OSI-approved license | `LICENSE` (The Unlicense) |
 
 `requirements` is deliberately empty: `bleak` and `bleak-retry-connector` are
 already installed by the `bluetooth` dependency, and the Marketplace only wants
@@ -45,16 +46,17 @@ gh repo edit thisiswhytheinternetexists/ha-klikr \
 The description, topics, and Issues toggle have to be set too (browser:
 repository page → About → gear icon).
 
-## License (required for the catalog)
+## License
 
-The catalog review only accepts a license GitHub can identify and OSI approves.
-There is no `LICENSE` file yet. MIT is the usual choice for custom components:
+`LICENSE` is The Unlicense: a public-domain dedication, OSI-approved and
+detected by GitHub as `unlicense`, so it satisfies the catalog's license check.
+It covers this repository's own code. The vendor APK and the artefacts derived
+from it (the brand icon, the extracted IR codes, `evidence/`) remain the
+vendor's — the dedication cannot relicense them.
 
 ```bash
-gh repo view thisiswhytheinternetexists/ha-klikr --json license   # after adding the file
+gh repo view thisiswhytheinternetexists/ha-klikr --json license
 ```
-
-Add `LICENSE` (MIT, Apache-2.0, GPL-3.0, ...), commit, and push.
 
 ## Release (required for the catalog)
 
